@@ -1,0 +1,212 @@
+/* Import Google Font - Poppins for a modern look */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* General Body Styling */
+body {
+  font-family: 'Poppins', sans-serif; /* Apply the new font */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Center vertically */
+  min-height: 100vh; /* Make body take full viewport height */
+  background: #f4f7f6; /* Fallback color */
+  
+  /* Background Image Styling */
+  background-image: url('C:\Users\spava\OneDrive\Desktop\To_do_List\frontend\image.png'); /* Adjust path if your image is elsewhere */
+  background-size: cover; /* Cover the entire area */
+  background-position: center; /* Center the image */
+  background-repeat: no-repeat; /* Don't repeat the image */
+  background-attachment: fixed; /* Keep image fixed when scrolling (optional) */
+  
+  /* Optional: Add an overlay for better text readability */
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3); /* Dark overlay */
+  z-index: -1; /* Place behind content */
+}
+
+/* App Container */
+.app-container {
+  background: rgba(255, 255, 255, 0.95); /* Slightly transparent white for a modern feel */
+  padding: 2.5em;
+  border-radius: 12px; /* More rounded corners */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2); /* Stronger, professional shadow */
+  width: 100%;
+  max-width: 650px; /* Slightly wider */
+  text-align: center; /* Center content within container */
+  position: relative; /* For z-index to work with body::before */
+  z-index: 1;
+}
+
+header {
+  margin-bottom: 2em;
+}
+
+h1 {
+  color: #2c3e50; /* Darker, more professional heading color */
+  font-weight: 700; /* Bolder heading */
+  font-size: 2.5em;
+  margin-bottom: 0.5em;
+}
+
+/* Task Form */
+.task-form {
+  display: flex;
+  gap: 15px; /* Increase gap for spacing */
+  margin-bottom: 2.5em;
+  align-items: center; /* Vertically align items */
+}
+
+.task-form input {
+  flex-grow: 1;
+  padding: 12px 15px; /* More padding */
+  border: 1px solid #c8d6e5; /* Lighter, more subtle border */
+  border-radius: 8px; /* More rounded input fields */
+  font-size: 1.1em;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions */
+}
+
+.task-form input:focus {
+  outline: none;
+  border-color: #4a90e2; /* Highlight on focus */
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2); /* Subtle glow on focus */
+}
+
+.task-form button {
+  padding: 12px 25px; /* More padding */
+  background-color: #4a90e2; /* A more vibrant blue */
+  color: white;
+  border: none;
+  border-radius: 8px; /* More rounded button */
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth hover effects */
+}
+
+.task-form button:hover {
+  background-color: #357ABD; /* Darker blue on hover */
+  transform: translateY(-2px); /* Slight lift effect */
+}
+
+/* Task List */
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  padding: 18px 20px; /* More padding */
+  background: #ffffff; /* White background for items */
+  border-left: 6px solid #4a90e2; /* Blue accent bar */
+  margin-bottom: 12px;
+  border-radius: 8px; /* More rounded item corners */
+  justify-content: space-between;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Subtle shadow for items */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Smooth transition */
+}
+
+.task-item:hover {
+    transform: translateY(-2px); /* Slight lift on hover */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.task-item.completed {
+  background: #e9f7ef; /* Lighter green for completed */
+  border-left-color: #28a745; /* Green accent for completed */
+}
+
+.task-title {
+  flex-grow: 1;
+  cursor: pointer;
+  margin: 0 15px; /* Increased margin */
+  font-size: 1.1em;
+  color: #333;
+  text-align: left; /* Align task title to the left */
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #7f8c8d; /* Muted gray for completed text */
+}
+
+.task-priority {
+  font-size: 0.85em; /* Slightly larger priority text */
+  padding: 4px 10px;
+  border-radius: 16px; /* More rounded pills */
+  background-color: #e0e0e0; /* Neutral gray */
+  color: #555;
+  font-weight: 600;
+  text-transform: uppercase; /* Uppercase priority */
+  min-width: 60px; /* Ensure consistent width */
+  text-align: center;
+  margin-right: 10px; /* Space between priority and title */
+}
+
+.task-item.completed .task-priority {
+    background-color: #a0ddb2;
+    color: #28a745;
+}
+
+/* Priority specific colors */
+.task-priority:contains("high") { background-color: #ffebee; color: #d32f2f; border: 1px solid #ef9a9a; }
+.task-priority:contains("medium") { background-color: #fffde7; color: #fbc02d; border: 1px solid #fff176; }
+.task-priority:contains("low") { background-color: #e3f2fd; color: #1976d2; border: 1px solid #90caf9; }
+
+
+.delete-btn {
+  background: #e74c3c; /* Flat red */
+  color: white;
+  border: none;
+  padding: 8px 15px; /* More padding */
+  border-radius: 8px; /* Rounded delete button */
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-left: 15px; /* Space between title and delete button */
+}
+
+.delete-btn:hover {
+  background: #c0392b; /* Darker red on hover */
+  transform: translateY(-1px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .app-container {
+    margin: 20px;
+    padding: 2em;
+  }
+
+  .task-form {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .task-form button {
+    width: 100%;
+  }
+
+  .task-item {
+    flex-wrap: wrap; /* Allow items to wrap */
+    gap: 10px;
+  }
+
+  .task-priority {
+    order: -1; /* Move priority to top-left on small screens */
+    margin-right: 0;
+    width: auto;
+  }
+}
