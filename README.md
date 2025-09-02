@@ -28,6 +28,7 @@ Follow these steps to get the application up and running on your local machine.
 ### 1. Clone the Repository
 
 git clone [https://github.com/Niharika-Sreekakulapu/AI_Powered_ToDo_List.git](https://github.com/Niharika-Sreekakulapu/AI_ToDo_List.git)
+
 cd AI_ToDo_List
 
 ### 2. Set Up the Backend
@@ -37,9 +38,9 @@ cd backend
 
 Create a virtual environment (recommended):
 python -m venv venv
-# On Windows
+#### On Windows
 .\venv\Scripts\activate
-# On macOS/Linux
+#### On macOS/Linux
 source venv/bin/activate
 
 Install the required Python packages:
@@ -65,5 +66,6 @@ The frontend application will open in your browser at http://localhost:3000.
 
 ### ✍️ Author
 Niharika Sreekakulapu
+
 Email- neeharikasreekakulapu@gmail.com
 
